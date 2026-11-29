@@ -1,7 +1,7 @@
 {
   "name": "Grimoire",
   "short_name": "Grimoire",
-  "description": "A small creative web studio that conjures immersive websites. A concept site built by CharmaWeb.",
+  "description": "A small creative web studio that conjures immersive websites. A concept site.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1B1B1B",

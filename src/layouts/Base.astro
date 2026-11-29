@@ -2,7 +2,7 @@
 import { Font, Picture } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Icon from "../components/Icon.astro";
-import { SITE } from "../site";
+import { BUILDER, SITE } from "../site";
 import home from "../assets/backgrounds/home.png";
 import about from "../assets/backgrounds/about.png";
 import projects from "../assets/backgrounds/projects.png";
@@ -99,7 +99,7 @@ const fireflies = Array.from({ length: 15 }, () => ({
     <slot />
     <footer class={isHome ? "site-footer site-footer--home" : "site-footer"}>
       <p>
-        {SITE.concept} <a href="https://charmaweb.com">Built with Astro by CharmaWeb</a> · <a href="/credits">Credits</a>
+        {SITE.concept} <a href={BUILDER.url}>Built with Astro by {BUILDER.name}</a> · <a href="/credits">Credits</a>
       </p>
     </footer>
     <script>

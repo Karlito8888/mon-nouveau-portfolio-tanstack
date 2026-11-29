@@ -1,7 +1,8 @@
 # AGENTS.md — Grimoire (mon-nouveau-portfolio-tanstack)
 
 Static concept site for Grimoire, a fictional two-person creative web studio set in an
-enchanted forest. Live at `https://grimoire.charmaweb.com`, presented as a side project on
+enchanted forest. Live at `https://grimoire.charmaweb.com` (credit CharmaWeb) and
+`https://grimoire.charlesbourgault.com` (credit Charles Bourgault), presented as a side project on
 `https://charmaweb.com/work/grimoire` and `https://charlesbourgault.com`. The folder and the
 GitHub repository keep their historical names.
 
@@ -70,7 +71,12 @@ rebuild before re-testing.
 Push to `main` → `.github/workflows/deploy.yml` → `vp run gate` → `wrangler deploy` → Worker
 `grimoire` (static assets only) on custom domain `grimoire.charmaweb.com`, Cloudflare account
 `charmaweb11@gmail.com`. Repository secret `CLOUDFLARE_API_TOKEN` (same token as CharmaWeb,
-`charmaweb-setup-deploy`), variable `CLOUDFLARE_ACCOUNT_ID`.
+`charmaweb-setup-deploy`), variable `CLOUDFLARE_ACCOUNT_ID`. Then
+`SITE_DOMAIN=charlesbourgault.com vp run build` → `wrangler deploy --env charlesbourgault` →
+Worker `grimoire-charlesbourgault` on `grimoire.charlesbourgault.com`, account `cb.dweb49@gmail.com`,
+secret `CHARLESBOURGAULT_CLOUDFLARE_API_TOKEN`, variable `CHARLESBOURGAULT_CLOUDFLARE_ACCOUNT_ID`.
+`site` (`astro.config.mjs`) feeds `SITE.url` and `BUILDER` (`src/site.ts`): canonical, `robots.txt`
+and every "built by" credit follow the host.
 
 ## Rules for the 3D scene
 
@@ -85,6 +91,6 @@ Push to `main` → `.github/workflows/deploy.yml` → `vp run gate` → `wrangle
 ## Copy rules
 
 English only. No em dash in user-facing text (full stop, colon or comma). The concept footer
-("Grimoire is a fictional studio", "Built with Astro by CharmaWeb", link to `/credits`) and the
+("Grimoire is a fictional studio", "Built with Astro by" `BUILDER`, link to `/credits`) and the
 `/credits` page must stay: the models are CC BY 4.0 and the backgrounds and concept are MIT,
 both require attribution.

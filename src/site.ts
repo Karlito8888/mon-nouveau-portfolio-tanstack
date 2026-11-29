@@ -1,6 +1,11 @@
+// One build per brand domain (astro.config.mjs `site`): the credit follows the host.
+export const BUILDER = import.meta.env.SITE.includes("charlesbourgault.com")
+  ? { name: "Charles Bourgault", url: "https://charlesbourgault.com" }
+  : { name: "CharmaWeb", url: "https://charmaweb.com" };
+
 export const SITE = {
   name: "Grimoire",
-  url: "https://grimoire.charmaweb.com",
+  url: import.meta.env.SITE,
   tagline: "A small creative web studio that conjures immersive websites.",
   concept: "Concept site: Grimoire is a fictional studio.",
 };
@@ -8,8 +13,7 @@ export const SITE = {
 export const PAGES = {
   home: {
     title: "Grimoire | Creative web studio",
-    description:
-      "Grimoire is a small creative web studio crafting immersive websites with 3D, motion and sound. A concept site built by CharmaWeb.",
+    description: `Grimoire is a small creative web studio crafting immersive websites with 3D, motion and sound. A concept site built by ${BUILDER.name}.`,
   },
   about: {
     title: "About | Grimoire",
@@ -191,7 +195,7 @@ export const CONTACT = {
   intro:
     "Tell us about the world you want to build. This is a demo form: nothing is sent anywhere.",
   submit: "Cast your message!",
-  sent: "Demo form: nothing was sent. Grimoire is a fictional studio built by CharmaWeb.",
+  sent: `Demo form: nothing was sent. Grimoire is a fictional studio built by ${BUILDER.name}.`,
 };
 
 export const CREDITS = [

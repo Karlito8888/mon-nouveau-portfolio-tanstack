@@ -5,4 +5,10 @@
   "routes": [{ "pattern": "grimoire.charmaweb.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
+  // French audience: the same build rebuilt with SITE_DOMAIN=charlesbourgault.com, deployed to that account.
+  "env": {
+    "charlesbourgault": {
+      "routes": [{ "pattern": "grimoire.charlesbourgault.com", "custom_domain": true }],
+    },
+  },
 }
