@@ -9,9 +9,7 @@
 - `DOT_PX` in `firefly-scene.ts` is the only point-size knob. Mobile (< 768 px) draws 60 % of
   the points at pixel ratio 1; desktop caps the ratio at 1.5.
 - Never add `@types/bun` (it breaks `astro check`); TypeScript stays on 6 (`@astrojs/check`
-  refuses 7). `bun.lock` is the one lockfile; dev and preview run on port 4340.
-- The gate is `vp run gate` (`astro check && vp check && astro build`); `.astro` files are
-  covered by `astro check` only. `astro preview` serves `dist/`: rebuild before re-testing.
+  refuses 7).
 - Two deploy targets, each with its own Cloudflare account, token and account id: Worker
   `grimoire` (`charmaweb11@gmail.com`, `CLOUDFLARE_API_TOKEN`) and `grimoire-charlesbourgault`
   (`cb.dweb49@gmail.com`, `CHARLESBOURGAULT_CLOUDFLARE_API_TOKEN`). Never cross them.
