@@ -7,10 +7,9 @@ The folder and the GitHub repository keep their historical names (`Mon-Portfolio
 - `vp run gate` runs `astro check && vp check && astro build`; run it before every commit. `vp check` formats with Oxfmt and lints with Oxlint from `vite.config.ts`; `.astro` files are covered by `astro check` only.
 - `vp run dev` and `vp run preview` serve on port 4340.
 - `astro preview` daemonizes (`astro preview stop` ends it) and serves `dist/`: rebuild before re-testing.
-- Deploy: a push to `main` runs `.github/workflows/deploy.yml`: the gate, `wrangler deploy` (Worker `grimoire`, `grimoire.charmaweb.com`), then the charlesbourgault build.
-  - First deploy: secret `CLOUDFLARE_API_TOKEN` (the same token as CharmaWeb, `charmaweb-setup-deploy`), variable `CLOUDFLARE_ACCOUNT_ID`.
-  - Then `SITE_DOMAIN=charlesbourgault.com vp run build` and `wrangler deploy --env charlesbourgault`.
-  - That deploy uses secret `CHARLESBOURGAULT_CLOUDFLARE_API_TOKEN` and variable `CHARLESBOURGAULT_CLOUDFLARE_ACCOUNT_ID`.
+- Deploy: Cloudflare Workers Builds, one build per Worker on each push to `main`; settings live in the dashboard (Settings > Build), the result is a check run on the commit.
+  - `grimoire` (account charmaweb11, `grimoire.charmaweb.com`): build `vp run gate`, deploy `vpx wrangler deploy` (npx refuses the `devEngines` Bun pin).
+  - `grimoire-charlesbourgault` (account cb.dweb49): build variable `SITE_DOMAIN=charlesbourgault.com`, deploy `vpx wrangler deploy --env charlesbourgault`.
 
 ## Gotchas
 
